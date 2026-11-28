@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHOE RE-PUBLIC | Curated Ukay Footwear PH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0c0c;
+      --surface: #141414;
+      --surface-hover: #1b1b1b;
+      --border: #262626;
+      --text: #f5f5f5;
+      --muted: #8e8e8e;
+      --accent: #ffffff;
+      --seller: #22c55e;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Seller Toolbar */
+    .seller-bar {
+      display: none;
+      background: #0f2918;
+      border-bottom: 1px solid #166534;
+      padding: 0.75rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 70;
+    }
+    .seller-bar.active { display: block; }
+    .seller-bar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .seller-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #4ade80;
+    }
+    .seller-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+    .seller-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .s-btn {
+      background: #14532d;
+      color: #fff;
+      border: 1px solid #22c55e;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+    .s-btn:hover { background: #166534; }
+    .s-btn.secondary {
+      background: transparent;
+      border-color: #4ade80;
+      color: #bbf7d0;
+    }
+    .s-btn.exit {
+      background: transparent;
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
+
+    /* Seller Drawers */
+    .seller-drawer {
+      display: none;
+      background: #111;
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem;
+    }
+    .seller-drawer.open { display: block; }
+    .drawer-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .drawer-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      color: #4ade80;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .field label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.65rem 0.75rem;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(12, 12, 12, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.28em;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+    nav ul {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 1.5rem;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+    nav a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 5.5rem 1.5rem 4.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-logo { margin: 0 auto 1.5rem; max-width: 220px; user-select: none; cursor: default; }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 400;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      padding-left: 0.35em;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 2.25rem;
+      font-size: 0.98rem;
+      font-weight: 300;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.75rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-weight: 500;
+    }
+    .btn-primary { background: var(--accent); color: var(--bg); }
+    .btn-primary:hover { background: transparent; color: var(--accent); }
+    .btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--accent); }
+
+    /* Catalog */
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 0.35rem;
+    }
+    .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.5rem 1rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn.active, .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { border-color: #444; transform: translateY(-3px); }
+    .card.is-sold { opacity: 0.65; }
+    .card-img {
+      aspect-ratio: 4 / 3;
+      background: #101010;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card-badge {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      background: rgba(12, 12, 12, 0.88);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.6rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .sold-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #fff;
+      font-weight: 600;
+    }
+    .card-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .card-title { font-size: 1.05rem; font-weight: 500; margin-bottom: 0.5rem; }
+    .card-notes { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.25rem; flex-grow: 1; }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .price { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 500; }
+    .mine-btn {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 0.45rem 1rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mine-btn:hover:not(:disabled) { background: var(--accent); color: var(--bg); }
+    .mine-btn:disabled { border-color: var(--border); color: var(--muted); cursor: not-allowed; }
+
+    .card-admin-bar {
+      display: none;
+      gap: 0.5rem;
+      padding-top: 0.75rem;
+      margin-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+    }
+    body.seller-unlocked .card-admin-bar { display: flex; }
+    .admin-mini-btn {
+      flex: 1;
+      padding: 0.4rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: #1f1f1f;
+      color: #fff;
+      border: 1px solid #333;
+      cursor: pointer;
+    }
+    .admin-mini-btn.del { border-color: #7f1d1d; color: #fca5a5; }
+
+    /* Info Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      border-top: 1px solid var(--border);
+      padding-top: 4rem;
+    }
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.75rem;
+    }
+    .info-box h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .info-box p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 1.5rem 5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .socials {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .socials a {
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+    }
+    .socials a:hover { border-bottom-color: var(--accent); }
+    .secret-dot {
+      user-select: none;
+      cursor: default;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      max-width: 460px;
+      width: 100%;
+      padding: 1.75rem;
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .modal h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+    .modal p { color: var(--muted); font-size: 0.85rem; margin-bottom: 1rem; }
+    .modal .field { margin-bottom: 0.75rem; }
+    .order-summary {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.85rem;
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: var(--text);
+      margin: 0.85rem 0 1rem;
+      white-space: pre-line;
+    }
+    .modal-actions { display: flex; flex-direction: column; gap: 0.6rem; }
+    .status-msg { font-size: 0.78rem; text-align: center; min-height: 1.1rem; margin-top: 0.4rem; }
+    .status-msg.ok { color: #4ade80; }
+    .status-msg.err { color: #f87171; }
+
+    /* Floating Chat Widget */
+    .chat-launcher {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 90;
+      background: var(--accent);
+      color: var(--bg);
+      border: 1px solid var(--accent);
+      padding: 0.75rem 1.15rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      transition: transform 0.2s ease;
+    }
+    .chat-launcher:hover { transform: translateY(-2px); }
+
+    .chat-window {
+      position: fixed;
+      bottom: 4.75rem;
+      right: 1.25rem;
+      width: 340px;
+      max-width: calc(100vw - 2.5rem);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      z-index: 95;
+      display: none;
+      flex-direction: column;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.75);
+    }
+    .chat-window.open { display: flex; }
+    .chat-header {
+      padding: 0.9rem 1rem;
+      background: #101010;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .chat-header-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .chat-close {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+    .chat-messages {
+      padding: 1rem;
+      height: 230px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.84rem;
+    }
+    .msg {
+      padding: 0.65rem 0.8rem;
+      max-width: 86%;
+      line-height: 1.45;
+    }
+    .msg.bot {
+      background: #1d1d1d;
+      border: 1px solid var(--border);
+      color: var(--text);
+      align-self: flex-start;
+    }
+    .msg.user {
+      background: var(--accent);
+      color: var(--bg);
+      align-self: flex-end;
+      font-weight: 500;
+    }
+    .chat-quick {
+      padding: 0.6rem 0.85rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      background: #101010;
+    }
+    .quick-chip {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.3rem 0.55rem;
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .quick-chip:hover { border-color: var(--accent); color: var(--text); }
+    .chat-input-row {
+      display: flex;
+      border-top: 1px solid var(--border);
+    }
+    .chat-input-row input {
+      flex: 1;
+      background: var(--bg);
+      border: none;
+      color: var(--text);
+      padding: 0.75rem;
+      font-size: 0.84rem;
+      font-family: inherit;
+    }
+    .chat-input-row input:focus { outline: none; }
+    .chat-send-btn {
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      padding: 0 1rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      nav ul { gap: 0.9rem; }
+      .hero { padding: 4rem 1.25rem 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden Seller Toolbar (Revealed only via secret gesture or ?seller URL) -->
+  <div class="seller-bar" id="seller-bar">
+    <div class="seller-bar-inner">
+      <div class="seller-badge"><span class="seller-dot"></span> Seller Mode Active</div>
+      <div class="seller-actions">
+        <button class="s-btn" id="toggle-add-drawer">+ Add New Shoe</button>
+        <button class="s-btn secondary" id="toggle-social-drawer">Social Links</button>
+        <button class="s-btn secondary" id="toggle-sync-drawer">Cloud Sync &amp; PIN</button>
+        <button class="s-btn exit" id="exit-seller">Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Shoe Drawer -->
+  <div class="seller-drawer" id="drawer-add">
+    <div class="drawer-inner">
+      <div class="drawer-title">Add New Ukay Pair</div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Shoe Photo (Phone Gallery / File)</label>
+          <input type="file" id="new-photo" accept="image/*" />
+        </div>
+        <div class="field">
+          <label>Shoe Name *</label>
+          <input type="text" id="new-name" placeholder="e.g. Nike Dunk Low Panda" />
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <select id="new-cat">
+            <option value="lifestyle">Lifestyle</option>
+            <option value="running">Running</option>
+            <option value="basketball">Hoops</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Size *</label>
+          <input type="text" id="new-size" placeholder="e.g. US 9 / 42.5 EUR" />
+        </div>
+        <div class="field">
+          <label>Condition *</label>
+          <input type="text" id="new-cond" placeholder="e.g. 9/10 VNDS" />
+        </div>
+        <div class="field">
+          <label>Price (₱) *</label>
+          <input type="text" id="new-price" placeholder="e.g. ₱1,850" />
+        </div>
+      </div>
+      <div class="field" style="margin-bottom: 1rem;">
+        <label>Condition Notes</label>
+        <input type="text" id="new-notes" placeholder="e.g. Clean soles, minimal creasing, replacement box" />
+      </div>
+      <button class="btn btn-primary" id="publish-shoe-btn">+ Publish Pair to Store</button>
+      <div class="status-msg" id="add-status"></div>
+    </div>
+  </div>
+
+  <!-- Social Links Drawer -->
+  <div class="seller-drawer" id="drawer-social">
+    <div class="drawer-inner">
+      <div class="drawer-title">Store Social Links</div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Messenger Link (m.me/...)</label>
+          <input type="url" id="soc-messenger" placeholder="https://m.me/yourpage" />
+        </div>
+        <div class="field">
+          <label>Instagram URL</label>
+          <input type="url" id="soc-instagram" placeholder="https://instagram.com/yourhandle" />
+        </div>
+        <div class="field">
+          <label>Shopee URL</label>
+          <input type="url" id="soc-shopee" placeholder="https://shopee.ph/yourshop" />
+        </div>
+        <div class="field">
+          <label>TikTok URL</label>
+          <input type="url" id="soc-tiktok" placeholder="https://tiktok.com/@yourhandle" />
+        </div>
+      </div>
+      <button class="btn btn-primary" id="save-socials-btn">Save &amp; Sync Social Links</button>
+      <div class="status-msg" id="social-status"></div>
+    </div>
+  </div>
+
+  <!-- Sync & PIN Drawer -->
+  <div class="seller-drawer" id="drawer-sync">
+    <div class="drawer-inner">
+      <div class="drawer-title">Google Sheet Sync &amp; Seller PIN</div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Google Apps Script Web App URL</label>
+          <input type="url" id="sync-url" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div class="field">
+          <label>Seller PIN (Default: 1234)</label>
+          <input type="password" id="seller-pin-input" placeholder="1234" maxlength="10" />
+        </div>
+      </div>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+        <button class="btn btn-primary" id="save-sync-btn">Save &amp; Sync Now</button>
+        <button class="btn btn-outline" id="pull-sync-btn">Refresh From Cloud</button>
+      </div>
+      <div class="status-msg" id="sync-status"></div>
+    </div>
+  </div>
+
+  <!-- Header (Clean buyer-only navigation) -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand-link">
+        <svg width="34" height="20" viewBox="0 0 180 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 68C14 68 12 64 13 56L17 24C18 17 24 16 28 21C34 29 44 30 52 23C59 17 67 16 76 21C96 32 122 41 154 44C165 45 170 52 168 60C166 67 157 70 142 71C104 73 56 73 18 68Z" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 57C58 61 112 61 167 55" stroke="white" stroke-width="5" stroke-linecap="round"/>
+          <path d="M15 56C15 44 25 36 37 37" stroke="white" stroke-width="5" stroke-linecap="round"/>
+          <line x1="25" y1="36" x2="28" y2="25" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="33" y1="39" x2="42" y2="30" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="37" y1="47" x2="49" y2="45" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Shoe Re-Public</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#drops">Drops</a></li>
+          <li><a href="#how-to-mine">How to Mine</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section (Tap/Click logo 5 times for secret seller trigger) -->
+  <section class="hero">
+    <div class="hero-logo" id="secret-logo-trigger" title="">
+      <svg width="180" height="95" viewBox="0 0 180 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 68C14 68 12 64 13 56L17 24C18 17 24 16 28 21C34 29 44 30 52 23C59 17 67 16 76 21C96 32 122 41 154 44C165 45 170 52 168 60C166 67 157 70 142 71C104 73 56 73 18 68Z" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 57C58 61 112 61 167 55" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M15 56C15 44 25 36 37 37" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="25" y1="36" x2="28" y2="25" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="33" y1="39" x2="42" y2="30" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="37" y1="47" x2="49" y2="45" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1>Shoe Re-Public</h1>
+    <p>Curated, cleaned, and legit-checked ukay footwear. One-of-one pairs sourced for the Filipino sneaker community.</p>
+    <div class="hero-actions">
+      <a href="#drops" class="btn btn-primary">Browse Latest Drop</a>
+      <a href="#how-to-mine" class="btn btn-outline">How It Works</a>
+    </div>
+  </section>
+
+  <!-- Catalog -->
+  <main id="drops" class="section">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Current Rotation</h2>
+        <p class="section-subtitle">All pairs are 1-of-1 stock. First to "Mine" &amp; send details locks the pair.</p>
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All Pairs</button>
+        <button class="filter-btn" data-filter="lifestyle">Lifestyle</button>
+        <button class="filter-btn" data-filter="running">Running</button>
+        <button class="filter-btn" data-filter="basketball">Hoops</button>
+      </div>
+    </div>
+
+    <div class="grid" id="product-grid"></div>
+
+    <div id="how-to-mine" class="info-grid" style="margin-top: 4.5rem;">
+      <div class="info-box">
+        <h3>01. Select &amp; Mine</h3>
+        <p>Click <strong>Mine Pair</strong> on any available sneaker and fill in your delivery details to lock your reservation.</p>
+      </div>
+      <div class="info-box">
+        <h3>02. Auto-Send to Messenger</h3>
+        <p>Tap <strong>Copy Order Slip &amp; Send to Messenger</strong> to mark the pair Sold and forward your slip to our inbox.</p>
+      </div>
+      <div class="info-box">
+        <h3>03. Same-Day or Nationwide</h3>
+        <p>Same-day rider delivery or meetups available, plus J&amp;T / LBC shipping nationwide via GCash or Maya.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer (No visible seller button; triple-tap the final period after Footwear to trigger) -->
+  <footer id="contact">
+    <div class="socials" id="footer-socials"></div>
+    <p>&copy; 2026 SHOE RE-PUBLIC PH. Curated Ukay Footwear<span class="secret-dot" id="secret-footer-trigger">.</span></p>
+  </footer>
+
+  <!-- Buyer Mine Modal -->
+  <div class="modal-backdrop" id="mine-modal">
+    <div class="modal">
+      <button class="modal-close" id="close-mine-modal" aria-label="Close">&times;</button>
+      <h3>Reserve This Pair</h3>
+      <p>Fill out your details below. Tapping the button will mark this pair <strong>Sold Out</strong> and open Messenger.</p>
+
+      <div class="field">
+        <label>Full Name *</label>
+        <input type="text" id="buyer-name" placeholder="Juan Dela Cruz" />
+      </div>
+      <div class="field">
+        <label>Mobile Number *</label>
+        <input type="tel" id="buyer-phone" placeholder="0917 123 4567" />
+      </div>
+      <div class="field">
+        <label>Complete Delivery Address *</label>
+        <textarea id="buyer-address" rows="2" placeholder="House/Unit #, Street, Barangay, City/Province"></textarea>
+      </div>
+      <div class="field">
+        <label>Payment &amp; Delivery Preference</label>
+        <select id="buyer-mop">
+          <option value="GCash + J&T / LBC Shipping">GCash + J&T / LBC Shipping</option>
+          <option value="Maya + J&T / LBC Shipping">Maya + J&T / LBC Shipping</option>
+          <option value="Same-Day Rider (Maxim / Lalamove)">Same-Day Rider (Maxim / Lalamove)</option>
+          <option value="Meetup">Meetup</option>
+        </select>
+      </div>
+
+      <div class="order-summary" id="order-text"></div>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="confirm-mine-btn">Copy Order Slip &amp; Send to Messenger</button>
+      </div>
+      <div class="status-msg" id="mine-status"></div>
+    </div>
+  </div>
+
+  <!-- Secret PIN Modal -->
+  <div class="modal-backdrop" id="pin-modal">
+    <div class="modal" style="max-width: 360px;">
+      <button class="modal-close" id="close-pin-modal" aria-label="Close">&times;</button>
+      <h3>Seller Verification</h3>
+      <p>Enter your Seller PIN to manage stocks and social links.</p>
+      <div class="field">
+        <input type="password" id="pin-entry" placeholder="Enter PIN" maxlength="10" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="pin-submit-btn">Unlock Seller Mode</button>
+      </div>
+      <div class="status-msg" id="pin-status"></div>
+    </div>
+  </div>
+
+  <!-- Floating Chat Box -->
+  <button class="chat-launcher" id="chat-launcher">
+    <span>Chat Us</span>
+  </button>
+
+  <div class="chat-window" id="chat-window">
+    <div class="chat-header">
+      <span class="chat-header-title">Shoe Re-Public Support</span>
+      <button class="chat-close" id="chat-close" aria-label="Close chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="msg bot">Kumusta! Welcome to SHOE RE-PUBLIC. Tap a quick question below or type your message to send directly to our Messenger.</div>
+    </div>
+    <div class="chat-quick">
+      <button class="quick-chip" data-q="Are all pairs legit?">Legit check?</button>
+      <button class="quick-chip" data-q="What are your MOP and shipping options?">Shipping &amp; MOP</button>
+      <button class="quick-chip" data-q="How do I mine a pair?">How to Mine?</button>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chat-input" placeholder="Ask about a pair or size..." />
+      <button class="chat-send-btn" id="chat-send">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "srp_inventory_v2";
+    const SOCIALS_KEY = "srp_socials_v2";
+    const SYNC_URL_KEY = "srp_sync_url_v2";
+    const PIN_KEY = "srp_seller_pin_v2";
+
+    const DEFAULT_SHOES = [
+      {
+        id: "SRP-001",
+        name: "Nike Air Max 90 Infrared",
+        category: "lifestyle",
+        size: "US 9.5 / 43 EUR",
+        condition: "9/10 VNDS",
+        price: "₱2,450",
+        notes: "Clean air unit, minimal heel drag, replacement box included.",
+        sold: false,
+        image: ""
+      },
+      {
+        id: "SRP-002",
+        name: "New Balance 574 Classic Grey",
+        category: "lifestyle",
+        size: "US 8.5 / 42 EUR",
+        condition: "8.5/10",
+        price: "₱1,650",
+        notes: "Suede brushed & sanitized. Soft ENCAP midsole intact.",
+        sold: false,
+        image: ""
+      },
+      {
+        id: "SRP-003",
+        name: "ASICS Gel-Kayano 14 Silver",
+        category: "running",
+        size: "US 10 / 44 EUR",
+        condition: "9/10",
+        price: "₱2,800",
+        notes: "No separation, intact gel pods, deep outsole traction.",
+        sold: false,
+        image: ""
+      }
+    ];
+
+    let shoes = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DEFAULT_SHOES;
+    let socials = JSON.parse(localStorage.getItem(SOCIALS_KEY) || "null") || {
+      messenger: "https://m.me/",
+      instagram: "",
+      shopee: "",
+      tiktok: ""
+    };
+    let syncUrl = localStorage.getItem(SYNC_URL_KEY) || "";
+    let sellerPin = localStorage.getItem(PIN_KEY) || "1234";
+    let activeFilter = "all";
+    let selectedShoeId = null;
+
+    const shoePlaceholderSVG = `
+      <svg width="150" height="78" viewBox="0 0 180 95" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.65">
+        <path d="M18 68C14 68 12 64 13 56L17 24C18 17 24 16 28 21C34 29 44 30 52 23C59 17 67 16 76 21C96 32 122 41 154 44C165 45 170 52 168 60C166 67 157 70 142 71C104 73 56 73 18 68Z" stroke="#666" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 57C58 61 112 61 167 55" stroke="#666" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    `;
+
+    function saveLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(shoes));
+      localStorage.setItem(SOCIALS_KEY, JSON.stringify(socials));
+      localStorage.setItem(SYNC_URL_KEY, syncUrl);
+      localStorage.setItem(PIN_KEY, sellerPin);
+    }
+
+    async function pushToCloud() {
+      if (!syncUrl) return;
+      try {
+        await fetch(syncUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ shoes, socials })
+        });
+      } catch (e) {
+        console.warn("Cloud sync push skipped:", e);
+      }
+    }
+
+    async function pullFromCloud() {
+      if (!syncUrl) return;
+      try {
+        const res = await fetch(syncUrl);
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          shoes = data.map(item => ({
+            ...item,
+            sold: item.sold === true || String(item.sold).toUpperCase() === "TRUE"
+          }));
+          saveLocal();
+          renderShoes();
+        }
+      } catch (e) {
+        console.warn("Cloud sync pull skipped:", e);
+      }
+    }
+
+    function renderSocials() {
+      const container = document.getElementById("footer-socials");
+      container.innerHTML = "";
+      const entries = [
+        { label: "Messenger", url: socials.messenger },
+        { label: "Instagram", url: socials.instagram },
+        { label: "Shopee", url: socials.shopee },
+        { label: "TikTok", url: socials.tiktok }
+      ];
+      entries.forEach(item => {
+        if (item.url && item.url.trim() !== "") {
+          const a = document.createElement("a");
+          a.href = item.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = item.label;
+          container.appendChild(a);
+        }
+      });
+    }
+
+    function renderShoes() {
+      const grid = document.getElementById("product-grid");
+      grid.innerHTML = "";
+      const list = activeFilter === "all" ? shoes : shoes.filter(s => s.category === activeFilter);
+
+      list.forEach(shoe => {
+        const card = document.createElement("article");
+        card.className = `card ${shoe.sold ? "is-sold" : ""}`;
+        card.innerHTML = `
+          <div class="card-img">
+            <span class="card-badge">${shoe.condition}</span>
+            ${shoe.image ? `<img src="${shoe.image}" alt="${shoe.name}" />` : shoePlaceholderSVG}
+            ${shoe.sold ? `<div class="sold-overlay">Sold Out</div>` : ""}
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>${shoe.id}</span>
+              <span>${shoe.size}</span>
+            </div>
+            <h3 class="card-title">${shoe.name}</h3>
+            <p class="card-notes">${shoe.notes || ""}</p>
+            <div class="card-footer">
+              <span class="price">${shoe.price}</span>
+              <button class="mine-btn" data-id="${shoe.id}" ${shoe.sold ? "disabled" : ""}>
+                ${shoe.sold ? "Sold" : "Mine Pair"}
+              </button>
+            </div>
+            <div class="card-admin-bar">
+              <button class="admin-mini-btn toggle-sold" data-id="${shoe.id}">
+                ${shoe.sold ? "Mark Available" : "Mark Sold"}
+              </button>
+              <button class="admin-mini-btn del delete-shoe" data-id="${shoe.id}">Delete</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.querySelectorAll(".mine-btn:not(:disabled)").forEach(btn => {
+        btn.addEventListener("click", () => openMineModal(btn.dataset.id));
+      });
+      document.querySelectorAll(".toggle-sold").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const s = shoes.find(x => x.id === btn.dataset.id);
+          if (s) {
+            s.sold = !s.sold;
+            saveLocal();
+            renderShoes();
+            pushToCloud();
+          }
+        });
+      });
+      document.querySelectorAll(".delete-shoe").forEach(btn => {
+        btn.addEventListener("click", () => {
+          shoes = shoes.filter(x => x.id !== btn.dataset.id);
+          saveLocal();
+          renderShoes();
+          pushToCloud();
+        });
+      });
+    }
+
+    // Buyer Mine Modal Logic
+    const mineModal = document.getElementById("mine-modal");
+    const buyerName = document.getElementById("buyer-name");
+    const buyerPhone = document.getElementById("buyer-phone");
+    const buyerAddress = document.getElementById("buyer-address");
+    const buyerMop = document.getElementById("buyer-mop");
+    const orderText = document.getElementById("order-text");
+    const mineStatus = document.getElementById("mine-status");
+
+    function updateOrderPreview() {
+      const shoe = shoes.find(s => s.id === selectedShoeId);
+      if (!shoe) return;
+      orderText.textContent =
+`MINE — SHOE RE-PUBLIC
+Pair: ${shoe.name} (${shoe.id})
+Size: ${shoe.size} | Price: ${shoe.price}
+Name: ${buyerName.value.trim() || "[Your Name]"}
+Mobile: ${buyerPhone.value.trim() || "[Your Number]"}
+Address: ${buyerAddress.value.trim() || "[Your Address]"}
+MOP/Delivery: ${buyerMop.value}`;
+    }
+
+    function openMineModal(id) {
+      selectedShoeId = id;
+      mineStatus.textContent = "";
+      mineStatus.className = "status-msg";
+      updateOrderPreview();
+      mineModal.classList.add("open");
+    }
+
+    [buyerName, buyerPhone, buyerAddress, buyerMop].forEach(el => {
+      el.addEventListener("input", updateOrderPreview);
+      el.addEventListener("change", updateOrderPreview);
+    });
+
+    document.getElementById("confirm-mine-btn").addEventListener("click", async () => {
+      if (!buyerName.value.trim() || !buyerPhone.value.trim() || !buyerAddress.value.trim()) {
+        mineStatus.textContent = "Please fill in your Name, Mobile Number, and Delivery Address first.";
+        mineStatus.className = "status-msg err";
+        return;
+      }
+
+      updateOrderPreview();
+      const slip = orderText.textContent;
+
+      try {
+        await navigator.clipboard.writeText(slip);
+      } catch (e) {}
+
+      const shoe = shoes.find(s => s.id === selectedShoeId);
+      if (shoe) {
+        shoe.sold = true;
+        saveLocal();
+        renderShoes();
+        pushToCloud();
+      }
+
+      mineStatus.textContent = "Marked Sold & copied! Opening Messenger...";
+      mineStatus.className = "status-msg ok";
+
+      const baseMsgLink = (socials.messenger && socials.messenger.trim()) ? socials.messenger.trim() : "https://m.me/";
+      const sep = baseMsgLink.includes("?") ? "&" : "?";
+      const targetUrl = `${baseMsgLink}${sep}text=${encodeURIComponent(slip)}`;
+
+      setTimeout(() => {
+        window.open(targetUrl, "_blank", "noopener");
+        mineModal.classList.remove("open");
+      }, 650);
+    });
+
+    document.getElementById("close-mine-modal").addEventListener("click", () => mineModal.classList.remove("open"));
+
+    // Stealth Seller Mode Triggers (Zero visible seller buttons for buyers)
+    const pinModal = document.getElementById("pin-modal");
+    const pinEntry = document.getElementById("pin-entry");
+    const pinStatus = document.getElementById("pin-status");
+
+    function openPinPrompt() {
+      pinEntry.value = "";
+      pinStatus.textContent = "";
+      pinModal.classList.add("open");
+      setTimeout(() => pinEntry.focus(), 100);
+    }
+
+    function activateSellerMode() {
+      document.body.classList.add("seller-unlocked");
+      document.getElementById("seller-bar").classList.add("active");
+      document.getElementById("soc-messenger").value = socials.messenger || "";
+      document.getElementById("soc-instagram").value = socials.instagram || "";
+      document.getElementById("soc-shopee").value = socials.shopee || "";
+      document.getElementById("soc-tiktok").value = socials.tiktok || "";
+      document.getElementById("sync-url").value = syncUrl;
+      document.getElementById("seller-pin-input").value = sellerPin;
+      pinModal.classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Secret Trigger 1: Tap/click the large Hero Sneaker Logo 5 times quickly
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    document.getElementById("secret-logo-trigger").addEventListener("click", () => {
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1800);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        openPinPrompt();
+      }
+    });
+
+    // Secret Trigger 2: Triple-tap the period "." at the very end of the footer text
+    let dotTapCount = 0;
+    let dotTapTimer = null;
+    document.getElementById("secret-footer-trigger").addEventListener("click", () => {
+      dotTapCount++;
+      clearTimeout(dotTapTimer);
+      dotTapTimer = setTimeout(() => { dotTapCount = 0; }, 1500);
+      if (dotTapCount >= 3) {
+        dotTapCount = 0;
+        openPinPrompt();
+      }
+    });
+
+    // Secret Trigger 3: Keyboard shortcut Ctrl + Shift + S (on PC/Laptop)
+    document.addEventListener("keydown", e => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        openPinPrompt();
+      }
+    });
+
+    // Secret Trigger 4: Visiting your link with ?seller at the end (e.g. yoursite.com/?seller)
+    if (window.location.search.includes("seller")) {
+      setTimeout(openPinPrompt, 300);
+    }
+
+    document.getElementById("close-pin-modal").addEventListener("click", () => pinModal.classList.remove("open"));
+
+    document.getElementById("pin-submit-btn").addEventListener("click", () => {
+      if (pinEntry.value === sellerPin) {
+        activateSellerMode();
+      } else {
+        pinStatus.textContent = "Incorrect PIN. Try again.";
+        pinStatus.className = "status-msg err";
+      }
+    });
+
+    pinEntry.addEventListener("keydown", e => {
+      if (e.key === "Enter") document.getElementById("pin-submit-btn").click();
+    });
+
+    document.getElementById("exit-seller").addEventListener("click", () => {
+      document.body.classList.remove("seller-unlocked");
+      document.getElementById("seller-bar").classList.remove("active");
+      document.querySelectorAll(".seller-drawer").forEach(d => d.classList.remove("open"));
+    });
+
+    function toggleDrawer(id) {
+      const target = document.getElementById(id);
+      const isOpen = target.classList.contains("open");
+      document.querySelectorAll(".seller-drawer").forEach(d => d.classList.remove("open"));
+      if (!isOpen) target.classList.add("open");
+    }
+
+    document.getElementById("toggle-add-drawer").addEventListener("click", () => toggleDrawer("drawer-add"));
+    document.getElementById("toggle-social-drawer").addEventListener("click", () => toggleDrawer("drawer-social"));
+    document.getElementById("toggle-sync-drawer").addEventListener("click", () => toggleDrawer("drawer-sync"));
+
+    // Image Compression Helper
+    function compressImage(file) {
+      return new Promise(resolve => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxW = 650;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.72));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Publish New Shoe
+    document.getElementById("publish-shoe-btn").addEventListener("click", async () => {
+      const name = document.getElementById("new-name").value.trim();
+      const size = document.getElementById("new-size").value.trim();
+      const condition = document.getElementById("new-cond").value.trim();
+      const price = document.getElementById("new-price").value.trim();
+      const notes = document.getElementById("new-notes").value.trim();
+      const category = document.getElementById("new-cat").value;
+      const photoFile = document.getElementById("new-photo").files[0];
+      const status = document.getElementById("add-status");
+
+      if (!name || !size || !condition || !price) {
+        status.textContent = "Please fill in Shoe Name, Size, Condition, and Price.";
+        status.className = "status-msg err";
+        return;
+      }
+
+      status.textContent = "Uploading pair...";
+      status.className = "status-msg";
+
+      const imageData = await compressImage(photoFile);
+      const nextNum = String(shoes.length + 1).padStart(3, "0");
+      const newShoe = {
+        id: `SRP-${nextNum}`,
+        name,
+        category,
+        size,
+        condition,
+        price: price.startsWith("₱") ? price : `₱${price}`,
+        notes,
+        sold: false,
+        image: imageData
+      };
+
+      shoes.unshift(newShoe);
+      saveLocal();
+      renderShoes();
+      await pushToCloud();
+
+      document.getElementById("new-name").value = "";
+      document.getElementById("new-size").value = "";
+      document.getElementById("new-cond").value = "";
+      document.getElementById("new-price").value = "";
+      document.getElementById("new-notes").value = "";
+      document.getElementById("new-photo").value = "";
+
+      status.textContent = "Pair published live!";
+      status.className = "status-msg ok";
+    });
+
+    // Save Social Links
+    document.getElementById("save-socials-btn").addEventListener("click", async () => {
+      socials = {
+        messenger: document.getElementById("soc-messenger").value.trim(),
+        instagram: document.getElementById("soc-instagram").value.trim(),
+        shopee: document.getElementById("soc-shopee").value.trim(),
+        tiktok: document.getElementById("soc-tiktok").value.trim()
+      };
+      saveLocal();
+      renderSocials();
+      await pushToCloud();
+      const st = document.getElementById("social-status");
+      st.textContent = "Social links saved!";
+      st.className = "status-msg ok";
+    });
+
+    // Save Sync & PIN
+    document.getElementById("save-sync-btn").addEventListener("click", async () => {
+      syncUrl = document.getElementById("sync-url").value.trim();
+      const newPin = document.getElementById("seller-pin-input").value.trim();
+      if (newPin) sellerPin = newPin;
+      saveLocal();
+      await pushToCloud();
+      const st = document.getElementById("sync-status");
+      st.textContent = "Settings saved & synced!";
+      st.className = "status-msg ok";
+    });
+
+    document.getElementById("pull-sync-btn").addEventListener("click", async () => {
+      const st = document.getElementById("sync-status");
+      st.textContent = "Fetching from Google Sheet...";
+      await pullFromCloud();
+      st.textContent = "Inventory refreshed!";
+      st.className = "status-msg ok";
+    });
+
+    // Category Filters
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderShoes();
+      });
+    });
+
+    // Floating Chat Box Logic
+    const chatWindow = document.getElementById("chat-window");
+    const chatMessages = document.getElementById("chat-messages");
+    const chatInput = document.getElementById("chat-input");
+
+    document.getElementById("chat-launcher").addEventListener("click", () => {
+      chatWindow.classList.toggle("open");
+    });
+    document.getElementById("chat-close").addEventListener("click", () => {
+      chatWindow.classList.remove("open");
+    });
+
+    function appendChatMsg(text, who) {
+      const div = document.createElement("div");
+      div.className = `msg ${who}`;
+      div.textContent = text;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    const FAQ_REPLIES = {
+      "Are all pairs legit?": "Yes! Every ukay pair is inspected, sanitized, and legit-checked before posting. All photos show actual condition.",
+      "What are your MOP and shipping options?": "We accept GCash and Maya. Same-day rider delivery or meetups available, plus nationwide shipping via J&T / LBC.",
+      "How do I mine a pair?": "Click 'Mine Pair' on any available shoe, enter your Name, Number, and Address, then tap 'Copy Order Slip & Send to Messenger'."
+    };
+
+    document.querySelectorAll(".quick-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const q = chip.dataset.q;
+        appendChatMsg(q, "user");
+        setTimeout(() => {
+          appendChatMsg(FAQ_REPLIES[q] || "Send us a DM on Messenger for fast assistance!", "bot");
+        }, 300);
+      });
+    });
+
+    document.getElementById("chat-send").addEventListener("click", () => {
+      const txt = chatInput.value.trim();
+      if (!txt) return;
+      appendChatMsg(txt, "user");
+      chatInput.value = "";
+      setTimeout(() => {
+        appendChatMsg("Forwarding your inquiry to our Messenger inbox...", "bot");
+        const baseMsgLink = (socials.messenger && socials.messenger.trim()) ? socials.messenger.trim() : "https://m.me/";
+        const sep = baseMsgLink.includes("?") ? "&" : "?";
+        window.open(`${baseMsgLink}${sep}text=${encodeURIComponent("INQUIRY — SHOE RE-PUBLIC: " + txt)}`, "_blank", "noopener");
+      }, 500);
+    });
+
+    chatInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") document.getElementById("chat-send").click();
+    });
+
+    // Init
+    renderSocials();
+    renderShoes();
+    pullFromCloud();
+  </script>
+</body>
+</html>
